@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shortcuts"
+version = "1.0.0"
+description = "Read and write Apple Shortcuts (.shortcut) files"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: System :: Archiving :: Packaging",
+]
+
+[project.optional-dependencies]
+# Needed to read Apple-signed shortcuts: cryptography verifies the ECDSA
+# signature, pyliblzfse decompresses the payload.
+signed = ["cryptography>=41", "pyliblzfse>=0.4.1"]
+test = ["pytest>=7"]
+
+[project.scripts]
+shortcuts = "shortcuts.cli:main"
+
+[tool.setuptools]
+packages = ["shortcuts"]
+
+[tool.ruff]
+line-length = 90
